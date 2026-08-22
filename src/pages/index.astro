@@ -16,38 +16,38 @@ import SocialPill from '@/components/SocialPill.astro';
 import Tecnologies from '@/components/Technologies.astro';
 ---
 
-<Layout title="Portfoio Bayron andres rosero csastro" description="">
+<Layout title="Portafolio de Bayron Rosero Castro — Desarrollador Full Stack Backend" description="Desarrollador Full Stack Backend especializado en microservicios, bases de datos y APIs robustas.">
   <main class="px-4">
-    <SectionContainer class="py-44 pb-32">
+    <SectionContainer class="pt-32 pb-16 md:pt-40 md:pb-24">
       <img
-        class="rounded-full size-36 mb-4"
+        class="rounded-full size-16 object-cover mb-5 border border-neutral-200 dark:border-neutral-800 shadow-sm"
         src="/src/images/1722301019849.jfif"
-        alt="midudev photo"
+        alt="Bayron Rosero"
       />
       <h1
-        class="text-gray-900 dark:text-white text-3xl md:text-4xl lg:text-5xl font-bold flex flex-row gap-x-4 pb-6 lg:pb-10"
+        class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-neutral-900 dark:text-neutral-50 flex flex-row items-center gap-x-4 pb-6"
       >
         Hey, soy Bayron<a
-          href="https://linkedin.com/in/midudev"
+          href="https://linkedin.com/in/bayron"
           target="_blank"
           rel="noopener"
-          class="flex justify-center items-center hover:scale-105 transition"
+          class="flex justify-center items-center hover:opacity-90 transition"
         >
           <Badge>Disponible para trabajar</Badge>
         </a>
       </h1>
       <Tecnologies />
-      <nav class="flex gap-4 mt-8 flex-wrap">
+      <nav class="flex gap-3 mt-8 flex-wrap">
         <SocialPill href="https://linkedin.com/in/bayron">
-          <LinkedInIcon class="size-4 md:size-6" />
+          <LinkedInIcon class="size-4" />
           LinkedIn
         </SocialPill>
         <SocialPill href="https://github.com/bayronrc">
-          <GitHubIcon class="size-4 md:size-6" />
+          <GitHubIcon class="size-4" />
           GitHub
         </SocialPill>
-        <SocialPill href="mailto:rysh3n98@gmail.com">
-          <MailIcon class="size-4 md:size-6" />
+        <SocialPill href="mailto:ryshen98@outlook.com">
+          <MailIcon class="size-4" />
           ryshen98@outlook.com
         </SocialPill>
       </nav>
@@ -55,9 +55,9 @@ import Tecnologies from '@/components/Technologies.astro';
 
     <SectionContainer id="experiencia">
       <h2
-        class="text-3xl font-semibold mb-6 flex gap-x-3 items-center text-black/80 dark:text-white/80"
+        class="text-xl sm:text-2xl font-bold mb-6 flex gap-x-3 items-center text-neutral-900 dark:text-neutral-50"
       >
-        <Briefcase class="size-7" />
+        <Briefcase class="size-5 text-neutral-500" />
         Experiencia laboral
       </h2>
       <Experience />
@@ -65,20 +65,20 @@ import Tecnologies from '@/components/Technologies.astro';
 
     <SectionContainer id="proyectos">
       <h2
-        class="text-3xl font-semibold mb-6 flex gap-x-3 items-center text-black/80 dark:text-white/80"
+        class="text-xl sm:text-2xl font-bold mb-6 flex gap-x-3 items-center text-neutral-900 dark:text-neutral-50"
       >
-        <CodeIcon class="size-7" />
-        Proyectos
+        <CodeIcon class="size-5 text-neutral-500" />
+        Proyectos destacados
       </h2>
       <Projects />
     </SectionContainer>
 
     <SectionContainer id="sobre-mi">
       <h2
-        class="text-3xl font-semibold mb-6 flex gap-x-3 items-center text-black/80 dark:text-white/80"
+        class="text-xl sm:text-2xl font-bold mb-6 flex gap-x-3 items-center text-neutral-900 dark:text-neutral-50"
       >
-        <ProfileCheck class="size-7" />
-        Sobre mi
+        <ProfileCheck class="size-5 text-neutral-500" />
+        Sobre mí
       </h2>
       <AboutMe />
     </SectionContainer>

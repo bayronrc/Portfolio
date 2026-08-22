@@ -2,31 +2,31 @@
 import ExperienceItem from "../components/ExperienceItem.astro";
 const experience = [
   {
-    date: "Actualmente ...",
-    title: "Desarrollo de Modulos para el area de Salud",
+    date: "Actualmente...",
+    title: "Desarrollador Full Stack Backend — Proinsalud S.A.",
     description:
-      "A cargo en mas de 15 modulos distribuidos tanto para la area contable como para la area de salud, Manipulacion de bases de datos y toma de deciciones",
+      "A cargo del desarrollo y mantenimiento de más de 15 módulos críticos distribuidos para las áreas contable y de salud. Optimización y manipulación de bases de datos a gran escala y soporte técnico especializado para la toma de decisiones corporativas.",
   },
   {
-    date: "Marzo de 2023",
-    title: "Diseño de interfaz de usuario de marketing en Figma",
+    date: "Enero de 2022 — Febrero de 2023",
+    title: "Desarrollador Backend Integrador (Freelance)",
     description:
-      "Obtuve acceso a más de 20 páginas, incluyendo un diseño de tablero, gráficos, Kanban, tablero, calendario y preventa de comercio electrónico y marketing.",
+      "Diseño y desarrollo de APIs RESTful utilizando Node.js y Laravel. Integración de pasarelas de pago y sistemas de facturación electrónica para comercios locales. Optimización de consultas SQL complejas para acelerar la generación de reportes.",
   },
   {
-    date: "Marzo de 2020",
-    title: "Código de interfaz de usuario de comercio electrónico en Tailwind",
+    date: "Febrero de 2019 — Diciembre de 2021",
+    title: "Proyectos y Desarrollo de Lógica (C++ / Python)",
     description:
-      "Obtuve acceso a más de 20 páginas, incluyendo un diseño de tablero, gráficos, Kanban, tablero, calendario y preventa de comercio electrónico y marketing.",
+      "Desarrollo de scripts de automatización e implementaciones de algoritmos eficientes. Creación de software de escritorio modular y estructurado con un fuerte enfoque en eficiencia algorítmica y gestión de memoria.",
   },
 ];
 ---
 
-<ol class="relative border-s border-gray-200 ml-3">
+<ol class="relative border-s border-neutral-200 dark:border-neutral-800 ml-3 space-y-10">
   {
-    experience.map((experience) => (
-      <li class="mb-10 ms-4">
-        <ExperienceItem {...experience} />
+    experience.map((item) => (
+      <li class="ms-4">
+        <ExperienceItem {...item} />
       </li>
     ))
   }
