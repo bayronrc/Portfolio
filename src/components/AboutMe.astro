@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import meImage from '@/images/me.jpg';
+
 const personalImageAlt = "Bayron Rosero Castro picture";
 ---
 
@@ -25,10 +28,12 @@ const personalImageAlt = "Bayron Rosero Castro picture";
   </div>
 
   <div class="order-1 md:order-2 flex-shrink-0">
-    <img
-      src="/src/images/me.jpg"
+    <Image
+      src={meImage}
       class="rounded-2xl size-52 object-cover border border-neutral-200 dark:border-neutral-800/80 shadow-md bg-neutral-100 dark:bg-neutral-900 rotate-3 hover:rotate-0 transition-transform duration-300"
       alt={personalImageAlt}
+      width={208}
+      height={208}
     />
   </div>
 </article>
