@@ -1,106 +1,68 @@
 ---
 import GitHub from "./icons/GitHub.astro"
 
-const brands = {
-  Nest: {
-    name: "NestJS",
-    icon: () => `
-      <svg class="size-3.5 text-[#E0234E]" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.727 7.727l-5.727 5.727-2.727-2.727-1.273 1.273 4 4 7-7-1.273-1.273z"/>
-      </svg>
-    `
-  },
-  Postgres: {
-    name: "PostgreSQL",
-    icon: () => `
-      <svg class="size-3.5 text-[#4169E1]" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-      </svg>
-    `
-  },
-  Spring: {
-    name: "Spring Boot",
-    icon: () => `
-      <svg class="size-3.5 text-[#6DB33F]" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-      </svg>
-    `
-  },
-  MySQL: {
-    name: "MySQL",
-    icon: () => `
-      <svg class="size-3.5 text-[#00758F]" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93z"/>
-      </svg>
-    `
-  }
-};
-
 const projects = [
   {
-    title: "MediSync — API Gateway & Gestión de Salud",
+    title: "Self-Management Platform API",
     description:
-      "API Gateway diseñado para conectar de forma segura módulos de facturación contable y sistemas de información clínica en Proinsalud S.A. Implementado con middleware de control de concurrencia y optimizado para baja latencia.",
-    github: "https://github.com/bayronrc/medisync-gateway",
-    image: "/projects/medisync_gateway.jpg",
-    tags: [brands.Nest, brands.Postgres],
+      "API REST asíncrona multi-tenant para gestión operativa en salud: ingesta de lotes de órdenes, validación RIPS (Res. 0948) y CUV, notificaciones, RBAC con Clerk/Svix, SQLAlchemy 2.0 y migraciones Alembic con CI.",
+    github: "https://github.com/bayronrc/selfmanagement_application_api",
+    tags: ["FastAPI", "SQLAlchemy 2.0", "PostgreSQL", "Docker"],
   },
   {
-    title: "FacturaMed — Core de Facturación Electrónica",
+    title: "Automation Hub — Plugin Engine",
     description:
-      "Motor de facturación y validación contable que procesa transacciones y genera facturas electrónicas de salud de acuerdo con estándares reglamentarios. Estructurado con procesamiento de colas para alta carga diaria.",
-    github: "https://github.com/bayronrc/facturamed-core",
-    image: "/projects/facturamed_billing.jpg",
-    tags: [brands.Spring, brands.MySQL],
+      "Motor modular de automatización en Python con descubrimiento automático de plugins basado en manifest.json, registro desacoplado, capa HTTP con FastAPI, ADRs documentados y suite de pruebas automatizadas.",
+    github: "https://github.com/bayronrc/automation-hub-back",
+    tags: ["Python", "FastAPI", "Plugin Architecture", "Docker"],
+  },
+  {
+    title: "Clinical Software Management",
+    description:
+      "Plataforma clínica Full-Stack con autorización híbrida RBAC + ABAC (rol, departamento, turno y propiedad), admisión de pacientes/EPS, agenda con índice único anticolisión y CI contra PostgreSQL 15.",
+    github: "https://github.com/bayronrc/clinical-software-management",
+    tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+  },
+  {
+    title: "Full-Stack E-Commerce Platform",
+    description:
+      "Aplicación e-commerce con panel administrativo reutilizable, autenticación Breeze/Sanctum, migraciones y suite de pruebas automatizadas tanto en backend (PHPUnit) como en frontend (Vitest + RTL).",
+    github: "https://github.com/bayronrc/ecomerce",
+    tags: ["Laravel", "React", "TypeScript", "Docker"],
   },
 ];
 ---
 
-<div class="flex flex-col gap-y-12">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
   {
-    projects.map(({ title, description, github, image, tags }) => (
-      <article class="flex flex-col space-y-4 md:space-y-0 md:space-x-8 md:flex-row items-center">
-        <div class="w-full md:w-1/2 flex flex-col justify-between h-full">
-          <div>
-            <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-50 leading-tight">
-              {title}
-            </h3>
-            <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-2 leading-relaxed text-pretty">
-              {description}
-            </p>
-            <div class="flex flex-wrap gap-2 mt-3.5">
-              {tags.map((tag) => (
-                <span class="font-mono flex items-center gap-x-1.5 text-[10px] font-medium bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300 py-1 px-2.5 rounded-md border border-neutral-200/60 dark:border-neutral-800/80">
-                  <Fragment set:html={tag.icon()} />
-                  {tag.name}
-                </span>
-              ))}
-            </div>
-          </div>
-          <footer class="flex gap-x-4 items-center mt-5">
-            {github && (
-              <a
-                href={github}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
-              >
-                <GitHub class="size-4" />
-                Código fuente
-              </a>
-            )}
-          </footer>
-        </div>
-        <div class="w-full md:w-1/2">
-          <div class="overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-sm bg-neutral-100 dark:bg-neutral-900">
-            <img
-              loading="lazy"
-              class="aspect-video object-cover w-full transition-transform duration-500 hover:scale-[1.02]"
-              src={image}
-              alt={`Captura del proyecto ${title}`}
-            />
+    projects.map(({ title, description, github, tags }) => (
+      <article class="flex flex-col justify-between p-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/60 shadow-sm hover:border-sky-500/40 transition-colors">
+        <div>
+          <h3 class="text-base font-bold text-neutral-900 dark:text-neutral-50 leading-snug">
+            {title}
+          </h3>
+          <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-2.5 leading-relaxed text-pretty">
+            {description}
+          </p>
+          <div class="flex flex-wrap gap-2 mt-4">
+            {tags.map((tag) => (
+              <span class="font-mono text-[10px] font-medium bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300 py-1 px-2.5 rounded-md border border-neutral-200/60 dark:border-neutral-800/80">
+                {tag}
+              </span>
+            ))}
           </div>
         </div>
+        <footer class="flex gap-x-4 items-center mt-5 pt-3 border-t border-neutral-100 dark:border-neutral-800/70">
+          <a
+            href={github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-600 dark:text-neutral-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+          >
+            <GitHub class="size-4" />
+            Código fuente
+          </a>
+        </footer>
       </article>
     ))
   }
